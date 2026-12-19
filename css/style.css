@@ -1,0 +1,364 @@
+/* ==========================================================================
+   WEBLX : feuille de style commune à toutes les pages
+   ========================================================================== */
+
+/* --- Couleurs et réglages généraux ---------------------------------------- */
+:root {
+  --fond: #14213D;
+  --texte: #F7F9FC;
+  --bouton: #FCA311;
+
+  --ligne: rgb(247 249 252 / 0.14);
+  --largeur: 72rem;
+  --marge: clamp(1.25rem, 4vw, 2.5rem);
+  --hauteur-entete: 5rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--hauteur-entete);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+main {
+  flex: 1;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 1rem;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1 { font-size: clamp(2rem, 5vw, 3rem); }
+h2 { font-size: clamp(1.5rem, 3.5vw, 2rem); }
+h3 { font-size: 1.25rem; }
+
+p {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--bouton);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.conteneur {
+  width: 100%;
+  max-width: calc(var(--largeur) + 2 * var(--marge));
+  margin-inline: auto;
+  padding-inline: var(--marge);
+}
+
+/* --- Boutons : <a class="bouton" href="...">Texte</a> --------------------- */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.4rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--bouton);
+  color: var(--fond); /* bleu nuit : le texte clair serait illisible sur l'orange */
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.bouton:hover {
+  background: #FFB941;
+}
+
+.bouton:focus-visible {
+  outline-color: var(--texte);
+  border-radius: 0.5rem;
+}
+
+/* --- En-tête et menu ------------------------------------------------------ */
+.lien-evitement {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 20;
+  transform: translateY(-200%);
+}
+
+.lien-evitement:focus {
+  transform: none;
+}
+
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--fond);
+  border-bottom: 1px solid var(--ligne);
+}
+
+.entete .conteneur {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--hauteur-entete);
+}
+
+.marque {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+}
+
+.marque img {
+  width: 3.5rem;
+}
+
+.menu ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu a:not(.bouton) {
+  display: block;
+  padding-block: 0.5rem;
+  border-bottom: 2px solid transparent;
+  text-decoration: none;
+}
+
+.menu a:not(.bouton):hover,
+.menu a:not(.bouton)[aria-current="page"] {
+  border-bottom-color: var(--bouton);
+}
+
+.menu-bouton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: -0.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--texte);
+  cursor: pointer;
+}
+
+.menu-bouton svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.menu-bouton .icone-fermer,
+.menu-bouton[aria-expanded="true"] .icone-ouvrir {
+  display: none;
+}
+
+.menu-bouton[aria-expanded="true"] .icone-fermer {
+  display: block;
+}
+
+@media (max-width: 50rem) {
+  .js .menu-bouton {
+    display: inline-flex;
+  }
+
+  .entete .marque {
+    padding-block: 0.75rem;
+  }
+
+  .menu {
+    width: 100%;
+    padding-bottom: 1.25rem;
+  }
+
+  .js .menu:not(.est-ouvert) {
+    display: none;
+  }
+
+  .js .menu ul {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+  }
+
+  .js .menu a:not(.bouton) {
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--ligne);
+  }
+
+  .js .menu a:not(.bouton)[aria-current="page"] {
+    border-bottom-color: var(--bouton);
+  }
+
+  .js .menu .bouton {
+    display: flex;
+    margin-top: 1rem;
+  }
+}
+
+/* --- Sections des pages --------------------------------------------------- */
+.section {
+  padding-block: clamp(3rem, 8vw, 6rem);
+}
+
+.section + .section {
+  border-top: 1px solid var(--ligne);
+}
+
+/* Garde une hauteur visible tant qu'une section est vide.
+   La règle ne s'applique plus dès qu'un contenu est ajouté. */
+.section > .conteneur:empty {
+  min-height: clamp(14rem, 40vh, 24rem);
+}
+
+/* --- Pages légales -------------------------------------------------------- */
+.page-legale {
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+
+.page-legale article {
+  max-width: 46rem;
+}
+
+.page-legale h2 {
+  margin-top: 2.75rem;
+  font-size: 1.375rem;
+}
+
+.page-legale ul {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+}
+
+.page-legale li {
+  margin-bottom: 0.4rem;
+}
+
+.page-legale li::marker {
+  color: var(--bouton);
+}
+
+.page-legale dl {
+  margin: 0 0 1rem;
+}
+
+.page-legale dt {
+  font-weight: 600;
+}
+
+.page-legale dd {
+  margin: 0 0 0.75rem;
+}
+
+/* Informations à compléter avant la mise en ligne */
+.a-completer {
+  padding-inline: 0.2em;
+  border-bottom: 1px dashed var(--bouton);
+  background: none;
+  color: var(--bouton);
+}
+
+/* --- Pied de page --------------------------------------------------------- */
+.pied {
+  border-top: 1px solid var(--ligne);
+  padding-block: 2.5rem;
+  font-size: 0.9375rem;
+}
+
+.pied .conteneur {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+}
+
+.pied .marque {
+  font-size: 1.0625rem;
+}
+
+.pied .marque img {
+  width: 2.75rem;
+}
+
+.pied ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pied li a {
+  display: inline-block;
+  padding-block: 0.35rem;
+  text-decoration: none;
+}
+
+.pied li a:hover,
+.pied li a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-color: var(--bouton);
+  text-decoration-thickness: 2px;
+}
+
+.pied .droits {
+  width: 100%;
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .bouton {
+    transition: none;
+  }
+}
