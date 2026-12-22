@@ -6,7 +6,7 @@
 :root {
   --fond: #14213D;
   --texte: #F7F9FC;
-  --bouton: #FCA311;
+  --bouton: #28A08E; /* vert du logo */
 
   --ligne: rgb(247 249 252 / 0.14);
   --largeur: 72rem;
@@ -92,7 +92,7 @@ a {
   border: 0;
   border-radius: 0.5rem;
   background: var(--bouton);
-  color: var(--fond); /* bleu nuit : le texte clair serait illisible sur l'orange */
+  color: var(--fond); /* bleu nuit : le texte clair serait peu lisible sur le vert */
   font: inherit;
   font-weight: 600;
   text-decoration: none;
@@ -101,7 +101,7 @@ a {
 }
 
 .bouton:hover {
-  background: #FFB941;
+  background: #3DB8A4;
 }
 
 .bouton:focus-visible {
